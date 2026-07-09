@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+
+<div class="welcome-carousel">
+    <button class="carousel-btn prev" type="button" onclick="document.querySelector('.welcome-track').scrollBy({left: -360, behavior: 'smooth'})">‹</button>
+
+    <div class="welcome-track">
+        <section class="slide" id="slide1">
+            <img src="{{ url_for('static', filename='img/welcome3.png') }}" alt="Слайд 1">
+            <div class="slide-text1">Добро пожаловать в Дружину!</div>
+        </section>
+
+        <section class="slide" id="slide2">
+            <img src="{{ url_for('static', filename='img/welcome2.png') }}" alt="Слайд 2">
+            <div class="slide-text"></div>
+        </section>
+
+        <section class="slide" id="slide3">
+            <img src="{{ url_for('static', filename='img/welcome1.png') }}" alt="Слайд 3">
+            <div class="slide-text"></div>
+        </section>
+        <section class="slide" id="slide4">
+            <img src="{{ url_for('static', filename='img/welcome4.png') }}" alt="Слайд 4">
+            <div class="slide-text"></div>
+        </section>
+        <section class="slide" id="slide5">
+            <img src="{{ url_for('static', filename='img/welcome5.png') }}" alt="Слайд 5">
+            <div class="slide-text"></div>
+        </section>
+    </div>
+
+    <button class="carousel-btn next" type="button" onclick="document.querySelector('.welcome-track').scrollBy({left: 360, behavior: 'smooth'})">›</button>
+</div>
+
+{% endblock %}

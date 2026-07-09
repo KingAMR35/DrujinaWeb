@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<div class="account-page">
+    <div class="wrapper">
+        <h1>Личный кабинет</h1>
+        <div class="flex">
+            <p class="p"> <ul><b>Логин:</b> {{ user.login }}</p>
+            <p class="p"><b>Почта:</b> {{ user.email }}</ul></p>
+            {% if avatar_data %}
+                <img src="{{ avatar_data }}" alt="Avatar">
+            {% else %}
+                <img class="preview2" src="{{ url_for('static', filename='img/avatar.png') }}" width="150" alt="Avatar">
+            {% endif %}
+        </div>
+        <a href="{{ url_for('logout') }}">
+            <button class="btn2" >Выйти</button>
+        </a>
+    </div>
+</div>
+{% endblock %}

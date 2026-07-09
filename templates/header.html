@@ -1,0 +1,19 @@
+<header class="header">
+    <h1>Название</h1>
+    <nav class="menu">
+        <a href="{{ url_for('index') }}">Главная</a>
+        <a href="{{ url_for('index') }}">Что-то</a>
+        <a href="{{ url_for('index') }}">Что-то</a>
+        <a href="{{ url_for('index') }}">Что-то</a>
+    </nav>
+
+    {% if current_user.is_authenticated %}
+        <a href="{{ url_for('account') }}">
+            <button class="button1" type="button"><img class="preview" src="/static/img/avatar.png" alt="Avatar"> Личный кабинет</button>
+        </a>
+    {% else %}
+        <a href="{{ url_for('login') }}">
+            <button class="button1" type="button">Вход/Регистрация</button>
+        </a>
+    {% endif %}
+</header>
