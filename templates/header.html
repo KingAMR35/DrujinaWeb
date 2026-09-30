@@ -1,12 +1,23 @@
 <header class="header">
-    <h1>Название</h1>
-    <nav class="menu">
+    <a
+        class="brand"
+        href="{{ url_for('index') }}"
+        aria-label="Дружина — перейти на главную"
+    >
+        <h1 class="brand__mark">Дружина</h1>
+    </a>
+
+    <nav class="menu" aria-label="Основная навигация">
         <a href="{{ url_for('index') }}">Главная</a>
-        <a href="{{ url_for('index') }}">Что-то</a>
-        <a href="{{ url_for('index') }}">Что-то</a>
-        <a href="{{ url_for('index') }}">Что-то</a>
+        <a href="#about">О лагере</a>
+        <a href="#shifts">Смены</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#contacts">Контакты</a>
+
         {% if current_user.is_authenticated and current_user.login == 'KingAMR35' %}
-            <a href="{{ url_for('admin_panel') }}">Админ-панель</a>
+            <a class="menu__admin" href="{{ url_for('admin_panel') }}">
+                Админ-панель
+            </a>
         {% endif %}
     </nav>
 
@@ -17,9 +28,9 @@
             Личный кабинет
         </button>
     </a>
-{% else %}
-    <a href="{{ url_for('login') }}">
-        <button class="button1" type="button">Вход/Регистрация</button>
-    </a>
-{% endif %}
+    {% else %}
+        <a href="{{ url_for('login') }}">
+            <button class="button1" type="button">Вход/Регистрация</button>
+        </a>
+    {% endif %}
 </header>

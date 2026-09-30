@@ -122,256 +122,566 @@ header button{
     width:25%;
 }
 
+/*! КАРУСЕЛЬ !*/
+
+
 
 .mzaCarousel {
     position: relative;
-    height: 90vh;
+
+    width: 100%;
     max-width: 100vw;
-    margin: 80px auto;
+    height: 90vh;
+
     padding: 0 18px;
+    margin: 80px auto;
+
     overflow: hidden;
+
     contain: layout paint;
     touch-action: none;
 }
+
+
+/* Видимая область, внутри которой двигаются карточки */
 .mzaCarousel-viewport {
     position: relative;
-    outline: none;
-    overflow: hidden;
+
+    width: 100%;
     height: 100%;
+
+    overflow: hidden;
+    outline: none;
 }
+
+
+/* Область с 3D-перспективой */
 .mzaCarousel-track {
     position: relative;
-    height: calc(100% - var(--mzaPagH) - max(env(safe-area-inset-bottom), 12px));
-    transform-style: preserve-3d;
-    perspective: 1200px;
+
+    height: calc(
+        100% - var(--mzaPagH) - max(env(safe-area-inset-bottom), 12px)
+    );
+
     overflow: hidden;
+
+    perspective: 1200px;
+    perspective-origin: center center;
+    transform-style: preserve-3d;
 }
+
+
+/* Каждый слайд */
 .mzaCarousel-slide {
     position: absolute;
     top: calc(50% + 5px);
     left: 50%;
+
+    display: grid;
+
     width: var(--mzaC-slideW);
     height: min(var(--mzaCardH), calc(100% - 50px));
-    transform-style: preserve-3d;
-    display: grid;
-    place-items: center;
-    border-radius: 22px;
+
     overflow: hidden;
+
+    border-radius: 22px;
+
+    place-items: center;
+
+    transform-style: preserve-3d;
     will-change: transform, filter;
 }
+
+
+/* Основная карточка */
 .mzaCard {
     position: relative;
+
     width: 100%;
     height: 100%;
-    border-radius: inherit;
+
     overflow: hidden;
-    background: var(--mzaC-glass);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    backdrop-filter: saturate(120%) blur(4px);
-    transform: translateZ(0);
+
     cursor: grab;
-}
-.mzaCard::before {
-    content: "";
-    position: absolute;
-    inset: -2%;
-    background-image: var(--mzaCard-bg);
-    background-size: cover;
-    background-position: center;
-    filter: contrast(1.02) saturate(1.08) brightness(0.9);
-    transform: translateZ(-60px) scale(1.18)
-        translate3d(var(--mzaParBgX, 0px), var(--mzaParBgY, 0px), 0);
-    transition: transform 800ms cubic-bezier(0.2, 0.7, 0, 1),
-        filter 800ms cubic-bezier(0.2, 0.7, 0, 1);
-}
-.mzaCard::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 0.25),
-        rgba(0, 0, 0, 0.45) 45%,
-        rgba(0, 0, 0, 0.25) 100%
-    );
-}
-.mzaCard-head {
-    position: absolute;
-    inset: 20px auto auto 20px;
-    z-index: 2;
-}
-.mzaCard-title {
-    margin: 0;
-    font-weight: 800;
-    letter-spacing: 0.2px;
-    font-size: clamp(22px, 3.1vw, 38px);
-    text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.6);
-    line-height: 110%;
-    cursor: text;
-}
-.mzaCard-kicker {
-    margin: 0.5rem 0;
-    color: var(--mzaC-accent);
-    font-size: clamp(12px, 1.7vw, 14px);
-    font-weight: 600;
-    text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.6);
-    cursor: text;
-}
-.mzaCard-text {
-    display: -webkit-box;
-    line-clamp: 3;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    position: absolute;
-    inset: auto 20px 85px 20px;
-    z-index: 2;
-    max-width: 60ch;
-    background-color: rgba(0, 0, 0, 0.4);
-    padding: 20px;
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-    border-radius: 10px;
-    text-wrap: balance;
-    cursor: text;
-    color: #ddd;
-    overflow: hidden;
-}
-.mzaCard-actions {
-    position: absolute;
-    inset: auto auto 18px 18px;
-    z-index: 2;
-}
-.mzaBtn {
-    appearance: none;
-    border: 1px solid #9ef7d2;
-    border-radius: 14px;
-    padding: 15px 20px;
-    font-weight: 700;
-    color: #0b0e13;
-    background-image: linear-gradient(
-        180deg,
-        #9ef7d2,
-        #97ebc8,
-        #8fe0be,
-        #88d5b5,
-        #81c9ab,
-        #7abea2,
-        #73b398,
-        #6ca88f,
-        #659d86,
-        #5e937d,
-        #588874,
-        #517e6b
-    );
-    box-shadow: 0 3px 15px var(--mzaC-glow);
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.mzaBtn:active {
-    transform: translateY(1px);
-    box-shadow: 0 3px 10px rgba(130, 160, 255, 0.25);
+
+    background: var(--mzaC-glass);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: inherit;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: saturate(120%) blur(4px);
+    -webkit-backdrop-filter: saturate(120%) blur(4px);
+
+    transform: translateZ(0);
 }
 
+
+/* Курсор при перетаскивании */
+.mzaCard:active {
+    cursor: grabbing;
+}
+
+
+/* Фоновая картинка карточки */
+.mzaCard > img {
+    position: absolute;
+    inset: -2%;
+
+    width: 104%;
+    height: 104%;
+
+    object-fit: cover;
+    object-position: center;
+
+    filter: contrast(1.02) saturate(1.08) brightness(0.9);
+
+    transform:
+        translateZ(-60px)
+        scale(1.18)
+        translate3d(
+            var(--mzaParBgX, 0px),
+            var(--mzaParBgY, 0px),
+            0
+        );
+
+    transition:
+        transform 800ms cubic-bezier(0.2, 0.7, 0, 1),
+        filter 800ms cubic-bezier(0.2, 0.7, 0, 1);
+}
+
+
+/* Затемнение поверх картинки для читабельности */
+.mzaCard::after {
+    position: absolute;
+    inset: 0;
+
+    content: "";
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.18) 0%,
+            rgba(0, 0, 0, 0.28) 35%,
+            rgba(0, 0, 0, 0.63) 100%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.28) 0%,
+            transparent 60%
+        );
+}
+
+
+/* Верхняя часть с заголовком */
+.mzaCard-head {
+    position: absolute;
+    z-index: 2;
+    inset: 20px auto auto 20px;
+
+    max-width: min(82%, 720px);
+}
+
+
+/* Маленькая плашка: О лагере / Питание / Смена 2026 */
+.mzaCard-badge {
+    display: inline-block;
+
+    padding: 8px 12px;
+    margin-bottom: 13px;
+
+    color: #dffff0;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+
+    background: rgba(0, 118, 98, 0.6);
+    border: 1px solid rgba(158, 247, 210, 0.48);
+    border-radius: 999px;
+
+    box-shadow:
+        0 3px 13px rgba(0, 0, 0, 0.25),
+        0 0 18px rgba(158, 247, 210, 0.12);
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+
+/* Большой заголовок */
+.mzaCard-title {
+    max-width: 720px;
+    margin: 0;
+
+    color: #ffffff;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: clamp(24px, 3.2vw, 42px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.12;
+
+    text-shadow:
+        0 3px 4px rgba(0, 0, 0, 0.6),
+        0 8px 22px rgba(0, 0, 0, 0.72),
+        0 0 28px rgba(0, 0, 0, 0.28);
+
+    cursor: text;
+}
+
+
+/* Если в заголовке используется span */
+.mzaCard-title span {
+    color: #9ef7d2;
+
+    text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.5),
+        0 0 22px rgba(158, 247, 210, 0.32);
+}
+
+
+/* Подзаголовок */
+.mzaCard-kicker {
+    max-width: 560px;
+    margin: 13px 0 0;
+
+    color: #aef8d8;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: clamp(12px, 1.7vw, 15px);
+    font-weight: 700;
+    letter-spacing: 0.35px;
+    line-height: 1.5;
+
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.72),
+        0 0 14px rgba(0, 0, 0, 0.26);
+
+    cursor: text;
+}
+
+
+/* Основной текст внизу карточки */
+.mzaCard-text {
+    position: absolute;
+    z-index: 2;
+    inset: auto 20px 89px 20px;
+
+    display: -webkit-box;
+
+    max-width: 62ch;
+    padding: 17px 19px;
+
+    overflow: hidden;
+
+    color: rgba(244, 251, 255, 0.95);
+    font-family: Verdana, Arial, sans-serif;
+    font-size: clamp(13px, 1.45vw, 16px);
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    line-height: 1.72;
+    text-wrap: balance;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(4, 18, 31, 0.68),
+            rgba(0, 57, 53, 0.45)
+        );
+
+    border: 1px solid rgba(225, 255, 246, 0.16);
+    border-left: 3px solid #9ef7d2;
+    border-radius: 14px;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+
+    cursor: text;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+
+/* Выделенный фрагмент в тексте */
+.mzaCard-text strong {
+    color: #baffdf;
+    font-weight: 800;
+}
+
+
+/* Кнопка в карточке */
+.mzaCard-button {
+    position: absolute;
+    bottom: 19px;
+    left: 19px;
+    z-index: 3;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 47px;
+    padding: 12px 18px;
+
+    color: #06251c;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.15px;
+    text-decoration: none;
+
+    background: linear-gradient(
+        135deg,
+        #c0ffe4 0%,
+        #9ef7d2 45%,
+        #57d9a6 100%
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.56);
+    border-radius: 14px;
+
+    box-shadow:
+        0 8px 22px rgba(59, 227, 171, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.48);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+
+/* Стрелочка в кнопке */
+.mzaCard-button span {
+    font-size: 18px;
+    line-height: 1;
+
+    transition: transform 0.2s ease;
+}
+
+
+.mzaCard-button:hover {
+    filter: brightness(1.08);
+
+    box-shadow:
+        0 12px 29px rgba(59, 227, 171, 0.46),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+
+    transform: translateY(-3px);
+}
+
+
+.mzaCard-button:hover span {
+    transform: translateX(4px);
+}
+
+
+.mzaCard-button:active {
+    transform: translateY(0) scale(0.98);
+}
+
+
+/* Кнопки переключения влево/вправо */
 .mzaCarousel-controls {
     position: absolute;
     inset: 0;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     pointer-events: none;
 }
+
+
 .mzaCarousel-prev,
 .mzaCarousel-next {
-    pointer-events: auto;
     position: relative;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 0;
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(6px);
-    color: var(--mzaC-fg);
-    font-size: 22px;
+
     display: grid;
-    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    color: var(--mzaC-fg);
+    font-family: Arial, sans-serif;
+    font-size: 27px;
+    line-height: 1;
+
     cursor: pointer;
-    transition: background 0.2s ease, transform 0.2s ease;
+    pointer-events: auto;
+
+    background: rgba(4, 19, 30, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.11);
+
+    place-items: center;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        border-color 0.2s ease;
 }
+
+
 .mzaCarousel-prev {
     margin-left: 6px;
 }
+
+
 .mzaCarousel-next {
     margin-right: 6px;
 }
+
+
 .mzaCarousel-prev:hover,
 .mzaCarousel-next:hover {
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(158, 247, 210, 0.17);
+    border-color: rgba(158, 247, 210, 0.52);
+
+    transform: scale(1.08);
 }
+
+
 .mzaCarousel-prev:active,
 .mzaCarousel-next:active {
-    transform: scale(0.98);
+    transform: scale(0.96);
 }
 
+
+/* Точки внизу */
 .mzaCarousel-pagination {
     position: absolute;
-    left: 0;
     right: 0;
     bottom: max(27px, env(safe-area-inset-bottom));
+    left: 0;
+
     display: flex;
-    gap: 10px;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    gap: 10px;
+
     pointer-events: auto;
 }
+
+
 .mzaCarousel-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 999px;
+    width: 11px;
+    height: 11px;
+    padding: 0;
+
+    cursor: pointer;
+
     background: rgba(255, 255, 255, 0.25);
     border: 0;
-    cursor: pointer;
-    transition: transform 0.2s ease, background 0.2s ease;
-}
-.mzaCarousel-dot[aria-selected="true"] {
-    background: linear-gradient(180deg, var(--mzaC-accent2), var(--mzaC-accent));
-    transform: scale(1.35);
+    border-radius: 999px;
+
+    box-shadow: none;
+
+    transition:
+        width 0.22s ease,
+        transform 0.22s ease,
+        background 0.22s ease;
 }
 
+
+.mzaCarousel-dot:hover {
+    background: rgba(255, 255, 255, 0.58);
+}
+
+
+.mzaCarousel-dot[aria-selected="true"] {
+    width: 28px;
+
+    background: linear-gradient(
+        90deg,
+        var(--mzaC-accent2),
+        var(--mzaC-accent)
+    );
+
+    box-shadow: 0 0 14px rgba(158, 247, 210, 0.4);
+
+    transform: none;
+}
+
+
+/* Полоса автопрокрутки внизу экрана */
 .mzaCarousel-progress {
     position: fixed;
-    left: 0;
     right: 0;
     bottom: 0;
-    height: 4px;
-    background: rgba(255, 255, 255, 0.08);
+    left: 0;
     z-index: 9999;
+
+    height: 4px;
+
     overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.08);
 }
+
+
 .mzaCarousel-progressBar {
     display: block;
-    height: 100%;
+
     width: 100vw;
-    transform-origin: left;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--mzaC-accent),
+        var(--mzaC-accent2)
+    );
+
     transform: scaleX(0);
+    transform-origin: left;
     will-change: transform;
-    background: linear-gradient(90deg, var(--mzaC-accent), var(--mzaC-accent2));
 }
 
-.mzaCarousel-slide[data-state="active"] .mzaCard::before {
-    filter: contrast(1.06) saturate(1.12) brightness(1.02);
+
+/* Активный центральный слайд */
+.mzaCarousel-slide[data-state="active"] .mzaCard > img {
+    filter: contrast(1.07) saturate(1.14) brightness(1.04);
 }
+
+
 .mzaCarousel-slide[data-state="active"] .mzaCard {
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55),
-        0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    border-color: rgba(255, 255, 255, 0.21);
+
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
 }
 
+
+/* Параллакс-элементы */
 .mzaPar-1,
 .mzaPar-2,
 .mzaPar-3 {
     will-change: transform;
+
     transition: transform 500ms cubic-bezier(0.2, 0.7, 0, 1);
 }
+
+
 .mzaPar-1 {
     transform: translate3d(
         calc(var(--mzaParX, 0px) * 0.35),
@@ -379,6 +689,8 @@ header button{
         0
     );
 }
+
+
 .mzaPar-2 {
     transform: translate3d(
         calc(var(--mzaParX, 0px) * 0.25),
@@ -386,6 +698,8 @@ header button{
         0
     );
 }
+
+
 .mzaPar-3 {
     transform: translate3d(
         calc(var(--mzaParX, 0px) * 0.18),
@@ -395,9 +709,148 @@ header button{
 }
 
 
+/* =========================================================
+   АДАПТАЦИЯ КАРУСЕЛИ ПОД ПЛАНШЕТ
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .mzaCarousel {
+        height: 84vh;
+        margin-top: 76px;
+    }
+
+    .mzaCarousel-slide {
+        width: min(90vw, 760px);
+    }
+
+    .mzaCard-title {
+        font-size: clamp(24px, 4vw, 35px);
+    }
+
+    .mzaCard-text {
+        max-width: min(62ch, calc(100% - 40px));
+    }
+}
+
+
+/* =========================================================
+   АДАПТАЦИЯ КАРУСЕЛИ ПОД ТЕЛЕФОН
+   ========================================================= */
+
+@media (max-width: 560px) {
+    .mzaCarousel {
+        height: 78vh;
+
+        padding: 0 9px;
+        margin-top: 70px;
+        margin-bottom: 40px;
+    }
+
+    .mzaCarousel-slide {
+        width: min(92vw, 520px);
+        height: min(var(--mzaCardH), calc(100% - 38px));
+
+        border-radius: 19px;
+    }
+
+    .mzaCard-head {
+        inset: 18px auto auto 17px;
+
+        max-width: calc(100% - 34px);
+    }
+
+    .mzaCard-badge {
+        padding: 7px 10px;
+        margin-bottom: 10px;
+
+        font-size: 9px;
+        letter-spacing: 0.9px;
+    }
+
+    .mzaCard-title {
+        font-size: clamp(22px, 7vw, 31px);
+        letter-spacing: -0.7px;
+        line-height: 1.13;
+    }
+
+    .mzaCard-kicker {
+        margin-top: 10px;
+        font-size: 12px;
+    }
+
+    .mzaCard-text {
+        right: 14px;
+        bottom: 78px;
+        left: 14px;
+
+        max-width: none;
+        padding: 13px 14px;
+
+        font-size: 12px;
+        line-height: 1.6;
+
+        -webkit-line-clamp: 4;
+        line-clamp: 4;
+    }
+
+    .mzaCard-button {
+        bottom: 14px;
+        left: 14px;
+
+        min-height: 42px;
+        padding: 10px 14px;
+
+        font-size: 12px;
+    }
+
+    .mzaCarousel-prev,
+    .mzaCarousel-next {
+        width: 39px;
+        height: 39px;
+
+        font-size: 23px;
+    }
+
+    .mzaCarousel-prev {
+        margin-left: 2px;
+    }
+
+    .mzaCarousel-next {
+        margin-right: 2px;
+    }
+
+    .mzaCarousel-pagination {
+        bottom: max(20px, env(safe-area-inset-bottom));
+        gap: 8px;
+    }
+
+    .mzaCarousel-dot {
+        width: 9px;
+        height: 9px;
+    }
+
+    .mzaCarousel-dot[aria-selected="true"] {
+        width: 23px;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .mzaCard > img,
+    .mzaCard-button,
+    .mzaCarousel-prev,
+    .mzaCarousel-next,
+    .mzaCarousel-dot,
+    .mzaPar-1,
+    .mzaPar-2,
+    .mzaPar-3 {
+        transition-duration: 0.01ms !important;
+    }
+}
 
 
 
+/*! ==================================================================================================================== !*/
 .logout {
     position: absolute;
     font-family: 'Verdana';
@@ -1108,7 +1561,3 @@ header button{
 .admin_cancel_btn {
     background: rgba(255, 255, 255, 0.08);
 }
-
-
-
-
