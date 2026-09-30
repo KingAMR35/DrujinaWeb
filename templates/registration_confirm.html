@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+
+{% block title %}Подтверждение регистрации{% endblock %}
+
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-top">
+            <div class="auth-icon">📩</div>
+            <h1 class="auth-title">Подтверждение почты</h1>
+            <p class="auth-subtitle">Мы отправили код на вашу почту. Введите его ниже.</p>
+        </div>
+
+
+        {% if error %}
+            <div class="auth-message error">{{ error }}</div>
+        {% endif %}
+
+
+        <form method="post" class="auth-form">
+            <div class="auth-row">
+                <i class="bx bx-key"></i>
+                <input class="auth-input" type="text" name="code" placeholder="Код из письма" required>
+            </div>
+
+
+            <div class="auth-row">
+                <i class="bx bx-lock"></i>
+                <input class="auth-input" type="password" name="password" id="password1" placeholder="Новый пароль" required>
+                <i class="bx bx-show-alt togglePassword" style="right: 55px; cursor: pointer;"></i>
+            </div>
+
+
+            <div class="auth-row">
+                <i class="bx bx-lock"></i>
+                <input class="auth-input" type="password" name="repeat_password" id="password2" placeholder="Повторите новый пароль" required>
+                <i class="bx bx-show-alt togglePassword" style="right: 55px; cursor: pointer;"></i>
+            </div>
+
+
+            <button class="auth-btn" type="submit">Подтвердить почту</button>
+
+
+            <div class="auth-links">
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('account') }}">Вернуться в профиль</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Вернуться к входу</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+document.querySelectorAll('.togglePassword').forEach(icon => {
+    icon.addEventListener('click', function () {
+        const row = this.closest('.auth-row');
+        const input = row.querySelector('input');
+
+
+        if (!input) return;
+
+
+        input.type = input.type === 'password' ? 'text' : 'password';
+        this.classList.toggle('bx-show-alt');
+        this.classList.toggle('bx-hide');
+    });
+});
+</script>
+{% endblock %}

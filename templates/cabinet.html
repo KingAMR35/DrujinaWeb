@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дружина - форма регистрации и авторизации</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='cabinet.css') }}">
+    <script src="{{ url_for('static', filename='js/libraries/jquery-3.6.0.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/libraries/jquery.maskedinput.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+
+    <!-- Контейнер -->
+    <article class="container">
+        
+        <!-- Внутренний блок -->
+        <div class="block">
+
+            <section class="block__item block-item">
+                <h2 class="block-item__title">У Вас уже есть аккаунт?</h2>
+                <button class="block-item__btn signin-btn" type="button">Войти</button>
+            </section>
+
+            <section class="block__item block-item">
+                <h2 class="block-item__title">У Вас нет аккаунта?</h2>
+                <button class="block-item__btn signup-btn" type="button">Зарегистрироваться</button>
+            </section>
+
+        </div>
+
+        <!-- Блок формы -->
+        <div class="form-box">
+
+            <!-- Форма входа -->
+            <form action="{{ url_for('login') }}" method="post" class="form form_signin">
+                <h3 class="form__title">Вход</h3>
+
+                {% if error %}
+                    <div class="error">{{ error }}</div>
+                {% endif %}
+
+                <p>
+                    <input type="text" class="form__input" name="login" placeholder="Логин" value="{{ last_login }}"  required>
+                </p>
+                <p>
+                    <input type="password" class="form__input" name="password" placeholder="Пароль" required>
+                </p>
+                <p>
+                    <button class="form__btn" type="submit">Войти</button>
+                </p>
+                <p>
+                    <a href="{{ url_for('forgot_password_2') }}" class="form__forgot">Восстановить пароль</a>
+                </p>
+            </form>
+
+            <!-- Форма регистрации -->
+            <form action="{{ url_for('reg') }}" method="post" class="form form_signup">
+                <h3 class="form__title">Регистрация</h3>
+
+                {% if error %}
+                    <div class="error">{{ error }}</div>
+                {% endif %}
+
+                <p>
+                    <input type="text" class="form__input" name="login" placeholder="Логин" required>
+                </p>
+                <p>
+                    <input type="email" class="form__input" name="email" placeholder="Email" required>
+                </p>
+                <p>
+                    <input type="tel" class="form__input mask-phone" name="phone" placeholder="Номер телефона">
+                </p>
+                <p>
+                    <select name="role" class="form__input">
+                        <option value="Родитель">Родитель</option>
+                        <option value="Участник">Участник</option>
+                    </select>
+                </p>
+                <p>
+                    <input type="password" class="form__input" name="password" placeholder="Пароль" required>
+                </p>
+                <p>
+                    <input type="password" class="form__input" name="repeat_password" placeholder="Подтвердите пароль" required>
+                </p>
+                <p>
+                    <button class="form__btn form__btn_signup" type="submit">Зарегистрироваться</button>
+                </p>
+            </form>
+        </div>
+    </article>
+
+    <script>
+        $.mask.definitions['h'] = "[0|1|3|4|5|6|7|9]"
+        $(".mask-phone").mask("+7 (h99) 999-99-99");
+    </script>
+</body>
+</html>

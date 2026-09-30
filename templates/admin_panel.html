@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Админ-панель{% endblock %}
+
+{% block content %}
+<div class="account-page">
+    <div class="account-shell">
+        <div class="account-head" id="admin-head">
+            <div>
+                <h1>Админ-панель</h1>
+                <p>Делайте, всё, что пожелаете 😈</p>
+            </div>
+        </div>
+
+        <div class="account-grid">
+            <section class="account-card main-card">
+                <div class="admin_base">
+                    <div class="admin_grid admin_grid_head">
+                        <div>ID</div>
+                        <div>Логин</div>
+                        <div>Номер телефона</div>
+                        <div>Почта</div>
+                        <div>Действие</div>
+                    </div>
+
+                    {% for user in users %}
+                        <form method="POST" class="admin_form">
+                            <input type="hidden" name="user_id" value="{{ user.id }}">
+
+                            <div class="admin_grid admin_grid_row">
+                                <div>{{ user.id }}</div>
+
+                                <div>
+                                    {% if edit_id == user.id %}
+                                        <input
+                                            type="text"
+                                            name="login"
+                                            class="admin_input admin_input_login"
+                                            value="{{ request.form.login or user.login }}"
+                                            maxlength="30"
+                                            required
+                                        >
+                                    {% else %}
+                                        <span class="admin_value">{{ user.login }}</span>
+                                    {% endif %}
+                                </div>
+
+                                <div>
+                                    {% if edit_id == user.id %}
+                                        <input
+                                            type="text"
+                                            name="phone"
+                                            class="admin_input admin_input_phone"
+                                            value="{{ request.form.phone or (user.phone or '') }}"
+                                        >
+                                    {% else %}
+                                        <span class="admin_value">{{ user.phone or 'не указан' }}</span>
+                                    {% endif %}
+                                </div>
+
+                                <div>
+                                    {% if edit_id == user.id %}
+                                        <input
+                                            type="email"
+                                            name="email"
+                                            class="admin_input admin_input_email"
+                                            value="{{ request.form.email or user.email }}"
+                                            maxlength="30"
+                                            required
+                                        >
+                                    {% else %}
+                                        <span class="admin_value">{{ user.email }}</span>
+                                    {% endif %}
+                                </div>
+
+                                <div class="admin_actions">
+                                    {% if edit_id == user.id %}
+                                        <button type="submit" name="action" value="save_user" class="admin_save_btn">Сохранить</button>
+                                    {% else %}
+                                        <button type="submit" name="action" value="edit_user" class="edit-btn admin_edit_btn">Изменить</button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </form>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}

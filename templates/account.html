@@ -4,20 +4,89 @@
 
 {% block content %}
 <div class="account-page">
-    <div class="wrapper">
-        <h1>Личный кабинет</h1>
-        <div class="flex">
-            <p class="p"> <ul><b>Логин:</b> {{ user.login }}</p>
-            <p class="p"><b>Почта:</b> {{ user.email }}</ul></p>
-            {% if avatar_data %}
-                <img src="{{ avatar_data }}" alt="Avatar">
-            {% else %}
-                <img class="preview2" src="{{ url_for('static', filename='img/avatar.png') }}" width="150" alt="Avatar">
-            {% endif %}
+    <div class="account-shell">
+        <div class="account-head">
+            <div>
+                <h1>Личный кабинет</h1>
+                <p>Управляйте доступом и настройками безопасности.</p>
+            </div>
         </div>
-        <a href="{{ url_for('logout') }}">
-            <button class="btn2" >Выйти</button>
-        </a>
+
+        <div class="account-grid">
+            <section class="account-card main-card">
+                <div class="account-card-top">
+                    <div class="avatar-box">
+                        <img src="{{ url_for('static', filename='img/avatar.png') }}" alt="Avatar">
+                    </div>
+
+                    <div class="profile-meta">
+                        <h2>{{ reg_login or user.login }}</h2>
+                        <p>{{ reg_email or user.email }}</p>
+                    </div>
+
+                    <a href="{{ url_for('logout') }}" class="account-logout">Выйти</a>
+                </div>
+
+                <form method="POST" action="{{ url_for('account') }}">
+                    <div class="info-list">
+                        <div class="info-item editable-item">
+                            <span>Логин</span>
+
+                            {% if edit_field == 'login' %}
+                                <input
+                                    type="text"
+                                    name="login"
+                                    value="{{ request.form.login or user.login }}"
+                                    class="account-input"
+                                    required
+                                    maxlength="150"
+                                >
+                                <button type="submit" name="action" value="save_login" class="solid-btn">Сохранить</button>
+                                <button type="submit" name="action" value="cancel" class="ghost-btn">Отмена</button>
+                            {% else %}
+                                <b>{{ user.login }}</b>
+                                <button type="submit" name="action" value="edit_login" class="edit-btn">Изменить</button>
+                            {% endif %}
+                        </div>
+
+                        <div class="info-item editable-item">
+                            <span>Почта</span>
+                            <b>{{ user.email }}</b>
+                        </div>
+
+                        <div class="info-item editable-item">
+                            <span>Телефон</span>
+
+                            {% if edit_field == 'phone' %}
+                                <input
+                                    type="tel"
+                                    name="phone"
+                                    value="{{ request.form.phone if request.form.phone is defined and request.form.phone else (user.phone or '') }}"
+                                    class="account-input phone-input"
+                                    placeholder="+7 (___) ___-__-__"
+                                >
+                                <button type="submit" name="action" value="save_phone" class="solid-btn">Сохранить</button>
+                                <button type="submit" name="action" value="cancel" class="ghost-btn">Отмена</button>
+                            {% else %}
+                                {% if user.phone %}
+                                {% endif %}
+                                <b>{% if user.phone %}{{ user.phone }}{% else %}не привязан{% endif %}</b>
+                                <button type="submit" name="action" value="edit_phone" class="edit-btn">Изменить</button>
+                            {% endif %}
+                        </div>
+                </form>
+
+                <div class="action-row" style="margin-top:12px;">
+                    <a href="{{ url_for('change_password') }}" class="ghost-btn">Сменить пароль</a>
+                    <a href="{{ url_for('forgot_password') }}" class="ghost-btn">Восстановить доступ</a>
+                </div>
+            </section>
+        </div>
     </div>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.maskedinput/1.4.1/jquery.maskedinput.min.js"></script>
+<script>
+    $('.phone-input').mask('+7 (999) 999-99-99');
+</script>
 {% endblock %}
